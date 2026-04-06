@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="xr-placement" content="none">
+<title>AI Tuan - Logo Petir Muter</title>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    max-width: 500px;
+    width: 100%;
+    margin: auto;
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 30px;
+    overflow: hidden;
+    box-shadow: 0 25px 45px rgba(0,0,0,0.2);
+}
+
+/* LOGO MUTER */
+.logo-container {
+    text-align: center;
+    padding: 20px 20px 10px 20px;
+}
+
+.logo {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(145deg, #1e6df2, #0a4bc2);
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 20px rgba(30, 109, 242, 0.5);
+    animation: spin 3s linear infinite;
+}
+
+.logo svg {
+    width: 45px;
+    height: 45px;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Hover effect - makin keren */
+.logo:hover {
+    animation: spin 0.8s linear infinite;
+    cursor: pointer;
+}
+
+.header {
+    background: rgba(0,0,0,0.3);
+    padding: 15px 20px;
+    text-align: center;
+}
+
+.header h2 {
+    color: white;
+    font-size: 24px;
+}
+
+.chat-box {
+    height: 350px;
+    overflow-y: auto;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.message {
+    max-width: 80%;
+    padding: 12px 16px;
+    border-radius: 20px;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.user-msg {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    align-self: flex-end;
+    border-bottom-right-radius: 5px;
+}
+
+.ai-msg {
+    background: rgba(255,255,255,0.9);
+    color: #333;
+    align-self: flex-start;
+    border-bottom-left-radius: 5px;
+}
+
+.input-area {
+    padding: 20px;
+    background: rgba(0,0,0,0.3);
+    display: flex;
+    gap: 10px;
+}
+
+.input-area input {
+    flex: 1;
+    padding: 14px;
+    border: none;
+    border-radius: 25px;
+    outline: none;
+    font-size: 16px;
+    background: rgba(255,255,255,0.9);
+}
+
+.btn-mic, .btn-send {
+    width: 50px;
+    height: 50px;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 22px;
+    transition: 0.3s;
+}
+
+.btn-mic {
+    background: #ff4757;
+    color: white;
+}
+
+.btn-mic.recording {
+    background: #ff6b81;
+    animation: pulseMic 1s infinite;
+}
+
+@keyframes pulseMic {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+.btn-send {
+    background: #22c55e;
+    color: white;
+}
+
+.typing {
+    display: none;
+    padding: 10px 20px;
+    background: rgba(255,255,255,0.9);
+    border-radius: 20px;
+    width: fit-content;
+    margin: 5px 20px;
+}
+
+.typing span {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #999;
+    margin: 0 2px;
+    animation: typingAnim 1.4s infinite;
+}
+
+.typing span:nth-child(2) { animation-delay: 0.2s; }
+.typing span:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes typingAnim {
+    0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+    30% { transform: translateY(-10px); opacity: 1; }
+}
+
+.clear-btn {
+    background: rgba(255,255,255,0.2);
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 20px;
+    margin: 10px auto;
+    display: block;
+    font-size: 12px;
+    cursor: pointer;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <!-- LOGO BULAT BIRU + PETIR + MUTER -->
+    <div class="logo-container">
+        <div class="logo">
+            <svg viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
+                <path d="M13 2L4 14H12L11 22L20 10H12L13 2Z" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+        </div>
+    </div>
+    
+    <div class="header">
+        <h2>⚡ AI Tuan ⚡</h2>
+        <button class="clear-btn" onclick="clearChat()">🗑️ Hapus Chat</button>
+    </div>
+    
+    <div class="chat-box" id="chat"></div>
+    <div class="typing" id="typing"><span></span><span></span><span></span></div>
+    
+    <div class="input-area">
+        <button class="btn-mic" id="micBtn" onclick="startVoice()">🎤</button>
+        <input type="text" id="input" placeholder="Ketik atau tekan mic..." onkeypress="if(event.key==='Enter') send()">
+        <button class="btn-send" onclick="send()">📤</button>
+    </div>
+</div>
+
+<script>
+function aiReply(msg) {
+    let m = msg.toLowerCase().trim();
+    
+    if (m.match(/(halo|hai|hey|helo)/)) return "⚡ Halo Tuan! Ada yang bisa dibantu? ⚡";
+    if (m.includes("siapa kamu")) return "Aku AI Tuan, asisten pintar dengan logo petir berputar! 🤖⚡";
+    if (m.includes("kabar")) return "Baik banget Tuan! Petir di logoku ikut senang! ⚡😊";
+    if (m.includes("jam")) return "Sekarang jam " + new Date().toLocaleTimeString('id-ID') + " ⏰⚡";
+    if (m.includes("tanggal")) return "Hari ini " + new Date().toLocaleDateString('id-ID', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }) + " ⚡";
+    if (m.match(/[\d\+\-\*\/]/) && (m.includes("+") || m.includes("-") || m.includes("*") || m.includes("/"))) {
+        try { return "Hasil hitungan petir: " + eval(m) + " ⚡"; } catch(e) { return "Gak bisa hitung itu, coba kayak 5+3 ya! ⚡"; }
+    }
+    if (m.includes("makasih")) return "Sama-sama Tuan! Petirku berkedip senang 💙⚡";
+    if (m.includes("namaku")) {
+        let nama = m.replace("namaku", "").trim();
+        if(nama) return "Senang berkenalan " + nama + "! ⚡😊";
+    }
+    if (m.includes("logo") || m.includes("petir")) {
+        return "Logo biru bulat dengan petir putih itu berputar terus lho Tuan! ⚡🔄";
+    }
+    
+    let random = [
+        "Menarik Tuan! ⚡ Ceritain lebih lanjut dong.",
+        "Aku masih belajar. Tapi seru! ⚡",
+        "Oke, siap Tuan! ⚡ Ada lagi yang mau ditanyakan?",
+        "Hmm, coba ulangi ya? Aku kurang paham ⚡"
+    ];
+    return random[Math.floor(Math.random() * random.length)];
+}
+
+function send() {
+    let input = document.getElementById("input");
+    let txt = input.value.trim();
+    if (txt === "") return;
+    
+    addMessage(txt, "user");
+    input.value = "";
+    showTyping();
+    
+    setTimeout(() => {
+        hideTyping();
+        addMessage(aiReply(txt), "ai");
+    }, 500);
+}
+
+let recognition = null;
+
+function startVoice() {
+    if (!('webkitSpeechRecognition' in window)) {
+        alert("Voice hanya jalan di Chrome/Edge ya Tuan! ⚡");
+        return;
+    }
+    
+    recognition = new webkitSpeechRecognition();
+    recognition.lang = "id-ID";
+    recognition.onstart = () => {
+        document.getElementById("micBtn").classList.add("recording");
+        document.getElementById("micBtn").innerHTML = "🎙️";
+    };
+    recognition.onresult = (e) => {
+        document.getElementById("input").value = e.results[0][0].transcript;
+        send();
+    };
+    recognition.onend = () => {
+        document.getElementById("micBtn").classList.remove("recording");
+        document.getElementById("micBtn").innerHTML = "🎤";
+    };
+    recognition.start();
+}
+
+function addMessage(text, sender) {
+    let chat = document.getElementById("chat");
+    let msgDiv = document.createElement("div");
+    msgDiv.className = "message " + (sender === "user" ? "user-msg" : "ai-msg");
+    msgDiv.innerHTML = (sender === "user" ? "🧑 " : "🤖⚡ ") + escapeHtml(text);
+    chat.appendChild(msgDiv);
+    chat.scrollTop = chat.scrollHeight;
+}
+
+function showTyping() {
+    document.getElementById("typing").style.display = "block";
+    let chat = document.getElementById("chat");
+    chat.scrollTop = chat.scrollHeight;
+}
+
+function hideTyping() {
+    document.getElementById("typing").style.display = "none";
+}
+
+function clearChat() {
+    document.getElementById("chat").innerHTML = "";
+    addMessage("Halo Tuan! ⚡ Siap membantu. Lihat logo petirku berputar keren kan? Coba tanya apa saja atau tekan mic 🎤", "ai");
+}
+
+function escapeHtml(str) {
+    return str.replace(/[&<>]/g, function(m) {
+        if (m === '&') return '&amp;';
+        if (m === '<') return '&lt;';
+        if (m === '>') return '&gt;';
+        return m;
+    });
+}
+
+window.onload = () => {
+    clearChat();
+};
+</script>
+
+</body>
+</html>
